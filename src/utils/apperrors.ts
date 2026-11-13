@@ -16,11 +16,11 @@ statusCode: number;
   }
 }
 
-// export class UserAlreadyExistsError extends AppError {
-//   constructor() {
-//     super('User already exists', 409);
-//   }
-// }
+export class UserAlreadyExistsError extends AppError {
+  constructor() {
+    super('User already exists', 409);
+  }
+}
 
 export class UnauthorizedError extends AppError {
   constructor() {

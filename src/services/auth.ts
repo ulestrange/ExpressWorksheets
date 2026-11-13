@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { mongo } from 'mongoose';
 import { UserModel } from '../models/users';
 import { env } from '../config/env';
+import { UserAlreadyExistsError } from '../utils/apperrors';
 //import { UnauthorizedError, UserAlreadyExistsError } from '../utils/apperrors';
 
 
@@ -44,10 +45,10 @@ export class AuthService {
       // Build the response by hand so the hash never leaves the server
       return { _id: user._id.toString(), name: user.name, email: user.email };
     } catch (error) {
-      // 11000 = duplicate key, i.e. the unique index on email
-      // if (error instanceof mongo.MongoServerError && error.code === 11000) {
-      //   throw new UserAlreadyExistsError();
-      // }
+      //11000 = duplicate key, i.e. the unique index on email
+      if (error instanceof mongo.MongoServerError && error.code === 11000) {
+        throw new UserAlreadyExistsError();
+      }
       throw error;
     }
   }

@@ -1,12 +1,12 @@
 
-@loginendpoint = http://localhost:3006/api/v1/login
+@registerendpoint = http://localhost:3006/api/v1/auth/register
 
 
-POST {{loginendpoint}} HTTP/1.1
+POST {{registerendpoint}} HTTP/1.1
 content-type: application/json
 
 {
-    "name": "Una",
-    "email": "una@example.com",
-    "password": "password123"
+    "name": "fdf",
+    "email": "una2@example.com",
+    "password": "pasadfdfdfsdf"
 }
