@@ -1,5 +1,6 @@
 import express, {Application, Request, Response} from "express" ;
 import carRoutes from './routes/cars'
+import authRoutes from './routes/auth'
 import cors from 'cors';
 
 
@@ -56,6 +57,7 @@ app.get('/bananas', logRequest, async (_req : Request, res: Response) => {
 });
 
 app.use('/api/v1/cars',  carRoutes);
+app.use('/api/v1/auth', authRoutes);
 
 app.get('/api-docs.json', (_req, res) => {
 res.json(swaggerSpec);

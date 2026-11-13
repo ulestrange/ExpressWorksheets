@@ -37,8 +37,6 @@ import { z } from 'zod';
  */
 
 
-// what do you think suitable validation for a password is?
-// where could you find out what the best practices are for password validation?
 
 export const registerZSchema = z.object({
   body: z.object({
@@ -52,7 +50,7 @@ export const registerZSchema = z.object({
 export const loginZSchema = z.object({
   body: z.object({
     email: z.email().toLowerCase(),
-    password: z.string().min(1),
+    password: z.string().min(1).max(64),
   }),
 });
 

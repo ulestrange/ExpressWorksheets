@@ -1,0 +1,12 @@
+
+@loginendpoint = http://localhost:3006/api/v1/login
+
+
+POST {{loginendpoint}} HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Una",
+    "email": "una@example.com",
+    "password": "password123"
+}
