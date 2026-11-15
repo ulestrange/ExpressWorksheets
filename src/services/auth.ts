@@ -3,8 +3,8 @@ import jwt from 'jsonwebtoken';
 import { mongo } from 'mongoose';
 import { UserModel } from '../models/users';
 import { env } from '../config/env';
-import { UserAlreadyExistsError } from '../utils/apperrors';
-//import { UnauthorizedError, UserAlreadyExistsError } from '../utils/apperrors';
+import { UnauthorizedError, UserAlreadyExistsError } from '../utils/apperrors';
+
 
 
 // What we put inside the token. Remember: anyone can read the payload,
@@ -53,11 +53,11 @@ export class AuthService {
     }
   }
 
-}
-  /*
+
+  
   async login(email: string, password: string): Promise<string> {
 
-    const user = await UserModel.findOne({ email }).select('+passwordHash');
+    const user = await UserModel.findOne({ email });
 
     if (!user) {
       await argon2.verify(await dummyHash, password);
@@ -69,6 +69,7 @@ export class AuthService {
 
     // If we've raised the hash settings since this user registered,
     // re-hash now while we have their plain-text password.
+
     if (argon2.needsRehash(user.passwordHash, hashOptions)) {
       user.passwordHash = await argon2.hash(password, hashOptions);
       await user.save();
@@ -77,11 +78,6 @@ export class AuthService {
     return this.createToken({ sub: user._id.toString(), email: user.email });
   }
 
-  async getUserById(id: string): Promise<PublicUser> {
-    const user = await UserModel.findById(id).lean();
-    if (!user) throw new UnauthorizedError();
-    return { _id: user._id.toString(), name: user.name, email: user.email };
-  }
 
   createToken(payload: TokenPayload): string {
     return jwt.sign(payload, env.jwtSecret, {
@@ -89,11 +85,23 @@ export class AuthService {
       expiresIn: env.jwtExpiresIn as jwt.SignOptions['expiresIn'],
     });
   }
+}
+/*
 
-  verifyToken(token: string): TokenPayload {
+    verifyToken(token: string): TokenPayload {
     // Pin the algorithm so a token can't choose its own (e.g. "none")
     return jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] }) as TokenPayload;
   }
+
+
+
+  async getUserById(id: string): Promise<PublicUser> {
+    const user = await UserModel.findById(id).lean();
+    if (!user) throw new UnauthorizedError();
+    return { _id: user._id.toString(), name: user.name, email: user.email };
+  }
+
+
 
 
 }

@@ -9,7 +9,7 @@ const router = Router();
 const authController = new AuthController();
 
 router.post('/register', validate(registerZSchema), authController.register);
-// router.post('/login', validate(loginZSchema), authController.login);
+router.post('/login', validate(loginZSchema), authController.login);
 // router.get('/me', authenticateJWT, authController.me);
 
 export default router;
