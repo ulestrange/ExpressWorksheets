@@ -61,11 +61,11 @@ export class AuthService {
 
     if (!user) {
       await argon2.verify(await dummyHash, password);
-      throw new UnauthorizedError();
+      throw new UnauthorizedError("Invalid email or password");
     }
 
     const valid = await argon2.verify(user.passwordHash, password);
-    if (!valid) throw new UnauthorizedError();
+    if (!valid) throw new UnauthorizedError("Invalid email or password" );
 
     // If we've raised the hash settings since this user registered,
     // re-hash now while we have their plain-text password.
@@ -85,16 +85,16 @@ export class AuthService {
       expiresIn: env.jwtExpiresIn as jwt.SignOptions['expiresIn'],
     });
   }
-}
-/*
+
+
 
     verifyToken(token: string): TokenPayload {
     // Pin the algorithm so a token can't choose its own (e.g. "none")
     return jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] }) as TokenPayload;
   }
+}
 
-
-
+/*
   async getUserById(id: string): Promise<PublicUser> {
     const user = await UserModel.findById(id).lean();
     if (!user) throw new UnauthorizedError();

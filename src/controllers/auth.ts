@@ -67,9 +67,9 @@ export class AuthController {
   login = async (req: Request, res: Response): Promise<void> => {
 
       const { email, password } = req.body;
-      const accesstoken = await authService.login(email, password);
+      const token = await authService.login(email, password);
 
 
-      res.status(200).json({ accesstoken });
+      res.status(200).json({ token });
   };
 }

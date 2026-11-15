@@ -22,15 +22,13 @@ export class UserAlreadyExistsError extends AppError {
   }
 }
 
-export class UnauthorizedError extends AppError {
-  constructor() {
-    super('Invalid credentials', 401);
+export class UnauthorizedError  extends AppError {
+  constructor(message: string) {
+    super(message, 401);
   }
 }
 
   
-
-
 export class NotFoundError extends AppError {
   constructor(resource: string) {
     super(`${resource} not found`, 404);
