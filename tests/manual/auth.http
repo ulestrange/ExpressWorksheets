@@ -5,8 +5,8 @@ POST {{endpoint}}/auth/register HTTP/1.1
 content-type: application/json
 
 {
-    "name": "fdf",
-    "email": "una2@example.com",
+    "name": "fdfmon",
+    "email": "una2@lestrange.com",
     "password": "pasadfdfdfsdf"
 }
 
@@ -17,13 +17,19 @@ POST {{endpoint}}/auth/login HTTP/1.1
 content-type: application/json
 
 {
-    "email": "una2@example.com",
+    "email": "una2@lestrange.com",
     "password": "pasadfdfdfsdf"
 }
 ###
 
 @accessToken = {{login.response.body.token}}
 
-DELETE {{endpoint}}/cars/66f1428fd79bf0c5ae9988 HTTP/1.1
+GET {{endpoint}}/auth/me HTTP/1.1
 content-type: application/json
 Authorization: Bearer {{accessToken}}
+
+###
+
+DELETE {{endpoint}}/cars/6aec7ed7d94b5ab6f4d73cad HTTP/1.1
+content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWZiMmQzODM4MGE0ZTQwNGUzOTg0NDQiLCJlbWFpbCI6InVuYTJAbGVzdHJhbmdlLmNvbSIsImlhdCI6MTc5NTQzMDYyOSwiZXhwIjoxNzk1NDMxNTI5fQ.fPW4-EPS615OZYDqpUJ-3q8O7mJvbuiLCGdh-cLcYUA

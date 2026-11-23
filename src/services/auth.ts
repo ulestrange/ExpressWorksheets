@@ -92,12 +92,12 @@ export class AuthService {
     // Pin the algorithm so a token can't choose its own (e.g. "none")
     return jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] }) as TokenPayload;
   }
-}
 
-/*
+
+
   async getUserById(id: string): Promise<PublicUser> {
     const user = await UserModel.findById(id).lean();
-    if (!user) throw new UnauthorizedError();
+    if (!user) throw new UnauthorizedError("User not found");
     return { _id: user._id.toString(), name: user.name, email: user.email };
   }
 
@@ -105,4 +105,4 @@ export class AuthService {
 
 
 }
-    */
+

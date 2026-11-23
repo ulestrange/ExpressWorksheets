@@ -34,12 +34,16 @@ export const authenticateKey = async (req : Request, res : Response, next : Next
 export const authenticateJWT = (req : Request, _res : Response, next : NextFunction): void => {
     const authHeader = req.headers.authorization;
 
+    console.log(`authheader ${authHeader}`);
+
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         next(new UnauthorizedError('Missing or invalid Authorization header'));
         return;
     }
 
     const token = authHeader.split(' ')[1];
+
+    console.log (`token ${token}`)
 
     try {
         // throws if the signature is wrong or the token has expired

@@ -28,9 +28,9 @@ swaggerUi.setup(swaggerSpec)
 
 //app.use(authenticateKey);
 
-// Special code to add a delay - remove later
-
-app.use((_req, _res, next) => setTimeout(next, 2000));
+// The code below causes a 2 second delay. This is handy when
+// testing how the front end handles loading
+//app.use((_req, _res, next) => setTimeout(next, 2000));
 
 
 app.get("/ping", async (_req : Request, res: Response) => {
