@@ -9,13 +9,17 @@ import { logRequest } from "./middleware/logging.middleware";
 import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from "./middleware/errors.middleware";
+import {env} from "./config/env"
 
 
 
 export const app: Application = express();
 
 app.use(express.json());
-app.use(cors())
+
+console.log (env.clientOrigin)
+app.use(cors( {origin: env.clientOrigin,   
+    credentials: true}))
 
 app.use(
 '/api-docs',
