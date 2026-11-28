@@ -10,6 +10,7 @@ import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from "./middleware/errors.middleware";
 import {env} from "./config/env"
+import cookieParser from "cookie-parser";
 
 
 
@@ -20,6 +21,8 @@ app.use(express.json());
 console.log (env.clientOrigin)
 app.use(cors( {origin: env.clientOrigin,   
     credentials: true}))
+
+app.use(cookieParser());
 
 app.use(
 '/api-docs',
